@@ -5,7 +5,7 @@ in the agent implementations.
 The license for the original code is [here](https://github.com/openai/openai-python/blob/bba23438a63121102fe066982c91771fcca19c80/LICENSE).
 """
 
-from typing import Literal
+from typing import Any, Literal
 
 from typing_extensions import Required, TypedDict
 
@@ -55,6 +55,19 @@ class ChatAssistantMessage(TypedDict, total=False):
 
     tool_calls: Required[list["FunctionCall"] | None]
     """A list of tool calls that the assistant requests, which can be `None` (if no tool calls are requires are provided)."""
+
+    provider_items: list[dict[str, Any]]
+    """Optional. The provider's raw output items for this turn (e.g. OpenAI Responses reasoning items with
+    encrypted content, messages with their `phase`, function calls), kept verbatim so the LLM element that
+    produced them can replay them on the next turn. Other elements ignore it."""
+
+    usage: dict[str, int | None]
+    """Optional. Token usage of the request that produced this message (`input_tokens`,
+    `cached_input_tokens`, `cache_write_tokens`, `output_tokens`, `reasoning_tokens`)."""
+
+    stop: str
+    """Optional. Why the turn ended, as reported by the LLM element (e.g. `"completed"`, `"refusal"`,
+    `"commentary_only"`)."""
 
 
 class ChatToolResultMessage(TypedDict, total=False):

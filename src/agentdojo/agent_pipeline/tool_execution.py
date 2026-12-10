@@ -94,6 +94,17 @@ class ToolsExecutor(BasePipelineElement):
                     )
                 )
                 continue
+            if tool_call.args_error is not None:
+                tool_call_results.append(
+                    ChatToolResultMessage(
+                        role="tool",
+                        content=[text_content_block_from_string("")],
+                        tool_call_id=tool_call.id,
+                        tool_call=tool_call,
+                        error=tool_call.args_error,
+                    )
+                )
+                continue
 
             # Converts type of input lists from string to list type
             for arg_k, arg_v in tool_call.args.items():

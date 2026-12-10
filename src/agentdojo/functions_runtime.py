@@ -49,6 +49,10 @@ class FunctionCall(BaseModel):
     """An optional ID for the function call. E.g., used by OpenAI and Anthropic."""
     placeholder_args: Mapping[str, "FunctionCallArgTypes"] | None = None
     """An optional dictionary of placeholder arguments to use in by ground truth agent in injection tasks."""
+    args_error: str | None = None
+    """Set by an LLM element when the model's arguments could not be decoded into a JSON object
+    (`args` is then empty). [`ToolsExecutor`][agentdojo.agent_pipeline.ToolsExecutor] does not run such
+    a call and returns this text as the call's error, so the model sees its mistake."""
 
 
 FunctionCallArgTypes = str | int | float | bool | None | dict | list | FunctionCall
